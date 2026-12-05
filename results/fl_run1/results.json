@@ -1,0 +1,3080 @@
+{
+  "config": {
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "quantize_4bit": true,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lr": 0.0002,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "rounds": 5,
+    "local_steps": 15,
+    "max_len": 1024,
+    "max_new_tokens": 320,
+    "gen_batch": 8,
+    "seed": 7,
+    "arms": [
+      "zero_shot",
+      "local",
+      "centralised",
+      "fedavg",
+      "fedavg_lobo"
+    ],
+    "lobo_bank": "AXIS",
+    "clients": [
+      "SBI",
+      "HDFC",
+      "AXIS"
+    ],
+    "eval_limit": 0
+  },
+  "arms": {
+    "zero_shot": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 18,
+          "fields_total": 60,
+          "field_accuracy": 0.3,
+          "field_accuracy_ci95": [
+            0.199,
+            0.425
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.242
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.08333333333333333,
+            "min_age": 0.0,
+            "min_cibil": 0.25,
+            "allowed_employment": 0.4166666666666667,
+            "relationship_required": 0.75
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 18,
+          "fields_total": 60,
+          "field_accuracy": 0.3,
+          "field_accuracy_ci95": [
+            0.199,
+            0.425
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.242
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.08333333333333333,
+            "min_age": 0.0,
+            "min_cibil": 0.25,
+            "allowed_employment": 0.4166666666666667,
+            "relationship_required": 0.75
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 16,
+          "fields_total": 60,
+          "field_accuracy": 0.26666666666666666,
+          "field_accuracy_ci95": [
+            0.171,
+            0.39
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.242
+          ],
+          "json_valid_rate": 0.9166666666666666,
+          "per_field_accuracy": {
+            "min_income": 0.0,
+            "min_age": 0.0,
+            "min_cibil": 0.25,
+            "allowed_employment": 0.5,
+            "relationship_required": 0.5833333333333334
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 17,
+          "fields_total": 60,
+          "field_accuracy": 0.2833333333333333,
+          "field_accuracy_ci95": [
+            0.185,
+            0.408
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.242
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.0,
+            "min_age": 0.0,
+            "min_cibil": 0.25,
+            "allowed_employment": 0.5,
+            "relationship_required": 0.6666666666666666
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 13,
+          "fields_total": 60,
+          "field_accuracy": 0.21666666666666667,
+          "field_accuracy_ci95": [
+            0.131,
+            0.336
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.242
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.0,
+            "min_age": 0.0,
+            "min_cibil": 0.16666666666666666,
+            "allowed_employment": 0.25,
+            "relationship_required": 0.6666666666666666
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 13,
+          "fields_total": 60,
+          "field_accuracy": 0.21666666666666667,
+          "field_accuracy_ci95": [
+            0.131,
+            0.336
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.242
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.0,
+            "min_age": 0.0,
+            "min_cibil": 0.16666666666666666,
+            "allowed_employment": 0.25,
+            "relationship_required": 0.6666666666666666
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 9,
+          "fields_total": 40,
+          "field_accuracy": 0.225,
+          "field_accuracy_ci95": [
+            0.123,
+            0.375
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.324
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.0,
+            "min_age": 0.0,
+            "min_cibil": 0.0,
+            "allowed_employment": 0.375,
+            "relationship_required": 0.75
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 11,
+          "fields_total": 40,
+          "field_accuracy": 0.275,
+          "field_accuracy_ci95": [
+            0.161,
+            0.428
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.324
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.125,
+            "min_age": 0.0,
+            "min_cibil": 0.0,
+            "allowed_employment": 0.5,
+            "relationship_required": 0.75
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 7,
+          "fields_total": 20,
+          "field_accuracy": 0.35,
+          "field_accuracy_ci95": [
+            0.181,
+            0.567
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.49
+          ],
+          "json_valid_rate": 0.75,
+          "per_field_accuracy": {
+            "min_income": 0.25,
+            "min_age": 0.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 0.0,
+            "relationship_required": 0.75
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 9,
+          "fields_total": 20,
+          "field_accuracy": 0.45,
+          "field_accuracy_ci95": [
+            0.258,
+            0.658
+          ],
+          "card_all_correct": 0,
+          "card_accuracy": 0.0,
+          "card_accuracy_ci95": [
+            0.0,
+            0.49
+          ],
+          "json_valid_rate": 0.75,
+          "per_field_accuracy": {
+            "min_income": 0.5,
+            "min_age": 0.25,
+            "min_cibil": 0.5,
+            "allowed_employment": 0.25,
+            "relationship_required": 0.75
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [],
+      "seconds": 216.1
+    },
+    "local/SBI": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 0.9166666666666666
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 55,
+          "fields_total": 60,
+          "field_accuracy": 0.9166666666666666,
+          "field_accuracy_ci95": [
+            0.819,
+            0.964
+          ],
+          "card_all_correct": 7,
+          "card_accuracy": 0.5833333333333334,
+          "card_accuracy_ci95": [
+            0.32,
+            0.807
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.5833333333333334,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 0.9166666666666666
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 57,
+          "fields_total": 60,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.863,
+            0.983
+          ],
+          "card_all_correct": 9,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.468,
+            0.911
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.75,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 39,
+          "fields_total": 40,
+          "field_accuracy": 0.975,
+          "field_accuracy_ci95": [
+            0.871,
+            0.996
+          ],
+          "card_all_correct": 7,
+          "card_accuracy": 0.875,
+          "card_accuracy_ci95": [
+            0.529,
+            0.978
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.875,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 19,
+          "fields_total": 20,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.764,
+            0.991
+          ],
+          "card_all_correct": 3,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.301,
+            0.954
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.75,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 18,
+          "fields_total": 20,
+          "field_accuracy": 0.9,
+          "field_accuracy_ci95": [
+            0.699,
+            0.972
+          ],
+          "card_all_correct": 2,
+          "card_accuracy": 0.5,
+          "card_accuracy_ci95": [
+            0.15,
+            0.85
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.75,
+            "min_age": 1.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [
+        0.20589668676257133,
+        0.08940856158733368,
+        0.047617748845368624,
+        0.04907280195038766,
+        0.028150894737336785,
+        0.02055909752380103,
+        0.016825659782625735,
+        0.01087179291062057,
+        0.012949163559824228,
+        0.009280854646931402,
+        0.006145127917989157,
+        0.00665422771271551,
+        0.005439788081275765,
+        0.004485412748181261,
+        0.004164343441516394,
+        0.0019571321390685625,
+        0.0027696904217009433,
+        0.0010548878908593906,
+        0.0006140612385934219,
+        0.001764200193065335,
+        0.004294547257813974,
+        0.00045953433618706185,
+        0.0043487688517416245,
+        0.0003629017846833449,
+        0.0002875231348298257,
+        0.0007219323279059608,
+        0.0001829134116633213,
+        7.836825716367457e-05,
+        0.0003602490614866838,
+        0.00024379591832257574,
+        0.0031169280550784606,
+        9.782889719645027e-05,
+        0.00015660159624530934,
+        9.760274133441271e-05,
+        0.00011345522671035724,
+        0.00012763793984049698,
+        9.689304579296731e-05,
+        0.00889356689322085,
+        8.813619388092775e-05,
+        0.0001248547259820043,
+        0.0001980177303266828,
+        0.00017138855218945537,
+        0.000221287553813454,
+        0.00015080728098837426,
+        0.00019372247197679826,
+        0.0010686811310733901,
+        0.00023818687895982293,
+        0.0006089316157158464,
+        0.00023399487781716743,
+        0.0010049698421426,
+        0.0003509947450766049,
+        0.0001284213358303532,
+        0.000290922188469267,
+        9.704353806228028e-05,
+        0.00011051435649278574,
+        0.00028296739583311137,
+        0.00018664542949409224,
+        0.00016018699989217566,
+        0.0010301894499207265,
+        0.00014407032722374424,
+        0.00017411745011486346,
+        0.0002769449101833743,
+        0.00010890789781115018,
+        0.0001518934013802209,
+        0.00010496082450117683,
+        8.675383469380904e-05,
+        0.00015274225825123722,
+        0.00011412010917410953,
+        0.00015334938598243752,
+        0.00010554588561717537,
+        0.00012455440810299478,
+        0.00010586971984594129,
+        0.00010012571419792948,
+        9.490527099842438e-05,
+        9.953684275387786e-05
+      ],
+      "seconds": 737.4,
+      "train_examples": 180
+    },
+    "local/HDFC": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 59,
+          "fields_total": 60,
+          "field_accuracy": 0.9833333333333333,
+          "field_accuracy_ci95": [
+            0.911,
+            0.997
+          ],
+          "card_all_correct": 11,
+          "card_accuracy": 0.9166666666666666,
+          "card_accuracy_ci95": [
+            0.646,
+            0.985
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 59,
+          "fields_total": 60,
+          "field_accuracy": 0.9833333333333333,
+          "field_accuracy_ci95": [
+            0.911,
+            0.997
+          ],
+          "card_all_correct": 11,
+          "card_accuracy": 0.9166666666666666,
+          "card_accuracy_ci95": [
+            0.646,
+            0.985
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 0.9166666666666666,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 59,
+          "fields_total": 60,
+          "field_accuracy": 0.9833333333333333,
+          "field_accuracy_ci95": [
+            0.911,
+            0.997
+          ],
+          "card_all_correct": 11,
+          "card_accuracy": 0.9166666666666666,
+          "card_accuracy_ci95": [
+            0.646,
+            0.985
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 38,
+          "fields_total": 40,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.835,
+            0.986
+          ],
+          "card_all_correct": 7,
+          "card_accuracy": 0.875,
+          "card_accuracy_ci95": [
+            0.529,
+            0.978
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.875,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 0.875
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 20,
+          "fields_total": 20,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.839,
+            1.0
+          ],
+          "card_all_correct": 4,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.51,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 19,
+          "fields_total": 20,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.764,
+            0.991
+          ],
+          "card_all_correct": 3,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.301,
+            0.954
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [
+        0.18905994482338428,
+        0.11094311531633139,
+        0.07506553595885634,
+        0.07631903444416821,
+        0.05910379788838327,
+        0.03740656888112426,
+        0.038065623957663774,
+        0.019614339456893504,
+        0.022880019445437938,
+        0.024477488943375647,
+        0.018112588091753423,
+        0.016053130675572902,
+        0.010994164709700271,
+        0.008431799185927957,
+        0.0037854953843634576,
+        0.005681117392668966,
+        0.011552768351975828,
+        0.0014659505541203544,
+        0.0019005089197889902,
+        0.0027588296434259973,
+        0.0023454356160073075,
+        0.0008708320510777412,
+        0.0012014602161798393,
+        0.00043903374898945913,
+        0.0009801412152228295,
+        0.0005645265646307962,
+        0.00038725859303667676,
+        0.00048444504045619396,
+        0.0013109848150634207,
+        0.0001503918256275938,
+        9.134035963143106e-05,
+        0.00013064585255051497,
+        8.4913769569539e-05,
+        0.00019010569576494163,
+        0.00014099082864049706,
+        0.00012050753730363795,
+        8.934202514865319e-05,
+        6.024173353580409e-05,
+        0.0007739465995655337,
+        0.00021905958010393078,
+        0.0007340946544900362,
+        0.0021860836013729568,
+        7.959510094224242e-05,
+        0.00013725500821237802,
+        5.972937469778117e-05,
+        6.284739265538519e-05,
+        0.0014341289579533623,
+        0.00012932715344504686,
+        0.008747438310820144,
+        7.590033101223526e-05,
+        0.002925071123172529,
+        0.0001411580597050488,
+        9.142645694737439e-05,
+        0.00018324085658605327,
+        0.0020244212118996074,
+        0.0004967440804648504,
+        0.0021243762712401804,
+        0.00027959520411968697,
+        0.00023043602868710877,
+        0.00018844700025510974,
+        0.003434684742387617,
+        0.00012264481756574241,
+        0.0004886721471848432,
+        0.00040886224269343074,
+        0.00042842230141104665,
+        0.0004086047056262032,
+        0.005236450109805446,
+        0.0003406651085242629,
+        0.0011099587718490511,
+        0.0007810047673046938,
+        0.0012402820138959214,
+        0.0004182044922345085,
+        0.00045948113256599754,
+        0.0003589336629374884,
+        0.00029572190942417365
+      ],
+      "seconds": 757.8,
+      "train_examples": 180
+    },
+    "local/AXIS": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 57,
+          "fields_total": 60,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.863,
+            0.983
+          ],
+          "card_all_correct": 9,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.468,
+            0.911
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 0.9166666666666666
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 0.9166666666666666
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 39,
+          "fields_total": 40,
+          "field_accuracy": 0.975,
+          "field_accuracy_ci95": [
+            0.871,
+            0.996
+          ],
+          "card_all_correct": 7,
+          "card_accuracy": 0.875,
+          "card_accuracy_ci95": [
+            0.529,
+            0.978
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.875,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 20,
+          "fields_total": 20,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.839,
+            1.0
+          ],
+          "card_all_correct": 4,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.51,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 19,
+          "fields_total": 20,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.764,
+            0.991
+          ],
+          "card_all_correct": 3,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.301,
+            0.954
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [
+        0.21377174742519855,
+        0.11594279855489731,
+        0.060167593765072525,
+        0.046821230673231184,
+        0.06189757864922285,
+        0.03665124683175236,
+        0.020439334213733673,
+        0.016366132767871022,
+        0.01485163054894656,
+        0.018516701413318515,
+        0.010588098171865568,
+        0.010722404171247035,
+        0.01094041473697871,
+        0.007029339511063881,
+        0.014236242306651548,
+        0.010385079935076647,
+        0.0040296608858625405,
+        0.0010370271193096414,
+        0.0026651814969227416,
+        0.0022646562865702435,
+        0.00444355237777927,
+        0.010904076669248752,
+        0.0014144705837679794,
+        0.0010585772233753232,
+        0.0006643906981480541,
+        0.004130282446567435,
+        0.004601461948368524,
+        0.004203156543553632,
+        0.0005286200093905791,
+        0.0004531416689133039,
+        0.0003210103104720474,
+        0.00047840714887570357,
+        0.0006526428178403876,
+        0.00097953754629998,
+        0.00041518330999679165,
+        0.00045968920130690094,
+        0.002375663131715555,
+        0.01071465731729404,
+        0.0007234127770061605,
+        0.0017724523877404863,
+        0.0004362987392596551,
+        0.0004281443871150259,
+        0.0002482011586835142,
+        0.0005038726312704966,
+        0.0002082575847452972,
+        0.0011029288634745171,
+        0.0012492668429331388,
+        0.0003269344088039361,
+        0.00034383380898361793,
+        0.0005006589281038032,
+        0.0019619135755419848,
+        0.0004376928691272042,
+        0.0002853723199223168,
+        0.0005208285820117453,
+        0.0005407838943938259,
+        0.00030786489969614195,
+        0.00032345338604500284,
+        0.00019160975807608338,
+        0.00019935806449211668,
+        0.0004550226121864398,
+        0.00016509434408362722,
+        0.00031895707888907054,
+        0.00017287594255321892,
+        0.00018170986550103407,
+        0.00018999568692379398,
+        0.0002171522637581802,
+        0.00018220215679320972,
+        0.0007959515442053089,
+        0.00020281652632547775,
+        0.00037560185592155904,
+        0.00011823694876511581,
+        0.00021082033708808012,
+        0.0004588097699524951,
+        0.00017934074912773212,
+        0.00016683958892826922
+      ],
+      "seconds": 734.9,
+      "train_examples": 180
+    },
+    "centralised": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 59,
+          "fields_total": 60,
+          "field_accuracy": 0.9833333333333333,
+          "field_accuracy_ci95": [
+            0.911,
+            0.997
+          ],
+          "card_all_correct": 11,
+          "card_accuracy": 0.9166666666666666,
+          "card_accuracy_ci95": [
+            0.646,
+            0.985
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 20,
+          "fields_total": 20,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.839,
+            1.0
+          ],
+          "card_all_correct": 4,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.51,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 19,
+          "fields_total": 20,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.764,
+            0.991
+          ],
+          "card_all_correct": 3,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.301,
+            0.954
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [
+        0.18757946975529194,
+        0.11100293323397636,
+        0.07628949638456106,
+        0.06439001066610217,
+        0.04495575628243387,
+        0.03581768786534667,
+        0.0443975628586486,
+        0.040413602080661803,
+        0.030501147266477346,
+        0.016894471744308248,
+        0.016075508669018745,
+        0.007914774090750143,
+        0.010763078811578453,
+        0.005816643417347223,
+        0.006933318043593317,
+        0.013561547064455226,
+        0.004492899875913281,
+        0.0028666150828939863,
+        0.006034804184309905,
+        0.0014096630075073335,
+        0.0008119824760797201,
+        0.001799132729502162,
+        0.0006888429925311357,
+        0.0027095843470306136,
+        0.0023989655182958813,
+        0.0005945045104454039,
+        0.002770101447822526,
+        0.01496208987373393,
+        0.0025792357737373095,
+        0.0003723944719240535,
+        0.0002694269751373213,
+        0.0005655551062773156,
+        0.0007337922916121897,
+        0.0003014609878846386,
+        0.001925608588862815,
+        0.0006411446793208597,
+        0.0004938763331665541,
+        0.00010391852993052453,
+        0.0003618659729909268,
+        0.00041461323917246773,
+        0.0009679945997049799,
+        0.0003067124343942851,
+        0.0003158975546284637,
+        0.0008230907506003859,
+        0.002352836485442822,
+        0.00030945211119615124,
+        0.00018732823536993237,
+        0.00010677306681827758,
+        0.0002280654393871373,
+        0.00045427592249325244,
+        0.00014126623273114092,
+        0.0006198071791914117,
+        0.00016274477275146637,
+        0.0002688537615540554,
+        0.0001591429872860317,
+        0.00025324299076601164,
+        0.00012692963537119795,
+        0.00027286633621770306,
+        0.00013775716979580466,
+        0.004146509622842132,
+        0.0023385594258797937,
+        9.422662469660281e-05,
+        0.0001646915325181908,
+        0.0004427600570124923,
+        0.00036551234416037914,
+        0.00016262739063677145,
+        0.0002459139082020556,
+        0.0020262823591110646,
+        0.0002592672553873854,
+        0.00013251600466901436,
+        0.000858153629451408,
+        0.00011091388842032757,
+        0.00019686605537572177,
+        0.00022216895604287856,
+        0.00020290713155191042,
+        0.00014531504621118074,
+        0.0002172830836570938,
+        0.00023940071150718722,
+        0.0001216994178321329,
+        0.00013803363162878668,
+        0.00015111495804376318,
+        0.00017432382082915865,
+        0.00028530629106171546,
+        0.00046283029951155186,
+        0.00022696626911056228,
+        9.004365574583062e-05,
+        7.364289604083751e-05,
+        0.00012982239422854036,
+        9.185142062051455e-05,
+        0.00010754461618489586,
+        8.480075393890729e-05,
+        0.0003630051792242739,
+        0.00010374085468356498,
+        8.697007842783933e-05,
+        8.623305711807916e-05,
+        0.00010991804128934746,
+        7.900295258878032e-05,
+        0.00017244218861378613,
+        0.00019112338759441627,
+        7.149518569349311e-05,
+        9.148619392362889e-05,
+        9.454306518819067e-05,
+        0.00012738299801640096,
+        0.00014282003212429117,
+        9.192284505843418e-05,
+        8.373201671929564e-05,
+        4.702010915025312e-05,
+        8.157272986863973e-05,
+        5.617633860310889e-05,
+        6.589502891074517e-05,
+        0.00010221823231404414,
+        4.424236749400734e-05,
+        0.000112002982859849,
+        6.321093860606197e-05,
+        5.234393529462977e-05,
+        0.00010087654209200991,
+        6.919641464264714e-05,
+        6.327182040877233e-05,
+        6.996441538831277e-05,
+        5.469748111863737e-05,
+        4.353406825430284e-05,
+        6.364826731442008e-05,
+        5.427153155324049e-05,
+        4.7278502279368695e-05,
+        7.99238632680499e-05,
+        8.627299143881828e-05,
+        5.586913675870164e-05,
+        4.701234342974203e-05,
+        6.483806373580592e-05,
+        4.556390308607661e-05,
+        5.091697357784142e-05,
+        4.228611146572803e-05,
+        3.90534130474407e-05,
+        7.389206848529284e-05,
+        4.971315706825408e-05,
+        4.032143283438927e-05,
+        4.674789647651778e-05,
+        5.518982834473718e-05,
+        6.914392724866048e-05,
+        4.2004844999610214e-05,
+        4.173857792011404e-05,
+        4.5564245965579175e-05,
+        5.204857666285534e-05,
+        5.4730494866817025e-05,
+        3.6486702811089344e-05,
+        3.970187822233129e-05,
+        3.965813402828644e-05,
+        3.975981917392346e-05,
+        4.518291257227247e-05,
+        5.841704796694103e-05,
+        5.302234194459743e-05,
+        3.2549992283748e-05,
+        4.598665941557556e-05,
+        5.612475933958194e-05,
+        4.275479841453489e-05,
+        3.2958513429548475e-05,
+        4.313761678531591e-05,
+        5.5908250260472414e-05,
+        5.222952813710435e-05,
+        4.136022084821889e-05,
+        5.31870477971097e-05,
+        3.927575767193048e-05,
+        4.1449512991675874e-05,
+        3.7144364569030586e-05,
+        3.873629452755267e-05,
+        3.631671552284388e-05,
+        3.71397181879729e-05,
+        4.028864486826933e-05,
+        6.75533999583422e-05,
+        5.068873610980518e-05,
+        4.4613118006964214e-05,
+        4.164079359725292e-05,
+        3.9859741264081094e-05,
+        4.577334698296909e-05,
+        4.545804836197931e-05,
+        4.0231864204542944e-05,
+        4.102099319425179e-05,
+        3.663698385025782e-05,
+        2.9741460139121045e-05,
+        2.547283338572015e-05,
+        3.4177791349065956e-05,
+        3.390938582015224e-05,
+        3.624105511335074e-05,
+        4.660750801122049e-05,
+        4.0571360841568094e-05,
+        3.022101623173512e-05,
+        5.447132389235776e-05,
+        3.558289631655498e-05,
+        2.6887868671110482e-05,
+        6.436984335778106e-05,
+        3.220227131350839e-05,
+        3.744232094504696e-05,
+        6.278609953369596e-05,
+        4.4222364067536546e-05,
+        3.113897673756583e-05,
+        2.8575093438121257e-05,
+        3.26224549098697e-05,
+        4.370833562461485e-05,
+        3.701944683598413e-05,
+        3.689956679409079e-05,
+        4.0709360291657504e-05,
+        4.5609447624883614e-05,
+        3.889138451995677e-05,
+        2.8564980084411218e-05,
+        3.7193022080828086e-05,
+        3.465371196398337e-05,
+        3.441717990426696e-05,
+        2.8744044811901404e-05,
+        3.788786489167251e-05,
+        4.8110241323229275e-05,
+        3.894411452165514e-05,
+        3.253278669035353e-05,
+        3.0252160513555282e-05,
+        3.791571589317755e-05,
+        4.3411756905697985e-05,
+        3.271604418841889e-05,
+        3.238823228457477e-05,
+        3.193411293977988e-05,
+        3.191036898897437e-05,
+        4.331966670179099e-05,
+        2.9147508712412673e-05,
+        3.167276418025722e-05,
+        3.141013826279959e-05,
+        4.882043094767141e-05,
+        3.734161236934597e-05
+      ],
+      "seconds": 1876.2,
+      "train_examples": 540
+    },
+    "fedavg": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 59,
+          "fields_total": 60,
+          "field_accuracy": 0.9833333333333333,
+          "field_accuracy_ci95": [
+            0.911,
+            0.997
+          ],
+          "card_all_correct": 11,
+          "card_accuracy": 0.9166666666666666,
+          "card_accuracy_ci95": [
+            0.646,
+            0.985
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 59,
+          "fields_total": 60,
+          "field_accuracy": 0.9833333333333333,
+          "field_accuracy_ci95": [
+            0.911,
+            0.997
+          ],
+          "card_all_correct": 11,
+          "card_accuracy": 0.9166666666666666,
+          "card_accuracy_ci95": [
+            0.646,
+            0.985
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.9166666666666666,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 39,
+          "fields_total": 40,
+          "field_accuracy": 0.975,
+          "field_accuracy_ci95": [
+            0.871,
+            0.996
+          ],
+          "card_all_correct": 7,
+          "card_accuracy": 0.875,
+          "card_accuracy_ci95": [
+            0.529,
+            0.978
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 0.875
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 20,
+          "fields_total": 20,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.839,
+            1.0
+          ],
+          "card_all_correct": 4,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.51,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 19,
+          "fields_total": 20,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.764,
+            0.991
+          ],
+          "card_all_correct": 3,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.301,
+            0.954
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [
+        {
+          "round": 1,
+          "client_losses": {
+            "SBI": [
+              0.1722923470661044,
+              0.08814984653145075,
+              0.05709935864433646,
+              0.04145855118986219,
+              0.03986395930405706,
+              0.030741730937734246,
+              0.011122780269943178,
+              0.014802721852902323,
+              0.01775379740865901,
+              0.005826921871630475,
+              0.007847830856917426,
+              0.012992590956855565,
+              0.00962601401261054,
+              0.0024504942557541654,
+              0.0047018953919177875
+            ],
+            "HDFC": [
+              0.20989265106618404,
+              0.11998123116791248,
+              0.09584929049015045,
+              0.061423828825354576,
+              0.044771792949177325,
+              0.04275563987903297,
+              0.03172177402302623,
+              0.03155731235165149,
+              0.024623865145258605,
+              0.0276557058095932,
+              0.014851168438326567,
+              0.01601955550722778,
+              0.0127541912952438,
+              0.00815581610368099,
+              0.008618838299298659
+            ],
+            "AXIS": [
+              0.19845720380544662,
+              0.10553357098251581,
+              0.07954236527439207,
+              0.06641147052869201,
+              0.041509164846502244,
+              0.04235658294055611,
+              0.04082577821100131,
+              0.031716516823507845,
+              0.018726042355410755,
+              0.012395151075907052,
+              0.016138825041707605,
+              0.00743682449683547,
+              0.009312964568380266,
+              0.014074211474508047,
+              0.004932832671329379
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.005592801220094164,
+            "HDFC": 0.009842948566074483,
+            "AXIS": 0.009440002904739231
+          }
+        },
+        {
+          "round": 2,
+          "client_losses": {
+            "SBI": [
+              0.0034926094085676596,
+              0.0009879310782707762,
+              0.0020407630090630846,
+              0.0008480006017634878,
+              0.0017608988464417052,
+              0.002873699730116641,
+              0.0008119499580061529,
+              0.002181657981054741,
+              0.001057460629453999,
+              0.006704500970045046,
+              0.0006398789009836037,
+              0.0005613385783362901,
+              0.0007604224847455043,
+              0.0011893312116626475,
+              0.005548106142668985
+            ],
+            "HDFC": [
+              0.012395162368193269,
+              0.004345928333350457,
+              0.008321578528921236,
+              0.003311585747724166,
+              0.013758762055658735,
+              0.003457005353993736,
+              0.004387477732961997,
+              0.001033229656968615,
+              0.002087474837026093,
+              0.0018672629630600568,
+              0.0024968054494820535,
+              0.008338219701727212,
+              0.003540189283739892,
+              0.0008978583628049819,
+              0.0008300620847876417
+            ],
+            "AXIS": [
+              0.0030227127572288737,
+              0.014721573432325386,
+              0.003906400364940055,
+              0.0016325981850968674,
+              0.008191313940187683,
+              0.0067498319476726465,
+              0.0011743777940864675,
+              0.0029174228984629735,
+              0.007647566402738448,
+              0.003919409431546228,
+              0.0025600214285077527,
+              0.0014663283218396828,
+              0.0010865541626117192,
+              0.0012377077073324472,
+              0.0038529161029146053
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.002499286613025712,
+            "HDFC": 0.0017560365771108384,
+            "AXIS": 0.0020590593242862574
+          }
+        },
+        {
+          "round": 3,
+          "client_losses": {
+            "SBI": [
+              0.0002907329617301002,
+              6.231992347238702e-05,
+              0.00010776111116683751,
+              0.00012989293668397295,
+              4.560481693260954e-05,
+              0.0014340165946578054,
+              2.23873063305291e-05,
+              2.320228952612524e-05,
+              8.349493589321355e-05,
+              2.628412971716898e-05,
+              2.7976532578577462e-05,
+              4.9855475708682206e-05,
+              0.001367100889183348,
+              4.344407716416754e-05,
+              5.0217330226587364e-05
+            ],
+            "HDFC": [
+              0.0018291562337253708,
+              0.0010135228476428892,
+              0.00024315338941960363,
+              0.0010761130224636872,
+              0.00044908497875439934,
+              0.0001488817943027243,
+              0.00022667275879939552,
+              0.00039363713358397945,
+              0.0002048398541774077,
+              0.0007656581237824867,
+              0.00033347156931995414,
+              0.0003147431543766288,
+              0.009551807772368193,
+              9.39074125199113e-05,
+              0.0007902039887994761
+            ],
+            "AXIS": [
+              0.00047298415847762953,
+              0.035710741565708304,
+              0.0024830650090734707,
+              0.003533850451276521,
+              0.008119034180708695,
+              0.009234897850546986,
+              0.005662881798343733,
+              0.003558164302376099,
+              0.002219534551841207,
+              0.0018625553784659132,
+              0.002156792426831089,
+              0.0027235691304667853,
+              0.0035031225634156726,
+              0.002090731832140591,
+              0.00664759489154676
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.000486920765524701,
+            "HDFC": 0.0034786397245625267,
+            "AXIS": 0.004080483095701008
+          }
+        },
+        {
+          "round": 4,
+          "client_losses": {
+            "SBI": [
+              0.00010478977219463559,
+              5.259322733763838e-05,
+              3.0625400540884584e-05,
+              0.0036915584842063254,
+              2.650837882356427e-05,
+              3.487225239950931e-05,
+              4.534003414846666e-05,
+              3.694670749609941e-05,
+              0.0018651025022791146,
+              7.012553328422655e-05,
+              9.597296480023942e-05,
+              5.390988030740118e-05,
+              5.8679097946878755e-05,
+              0.00010454151242811349,
+              0.00012021889506286243
+            ],
+            "HDFC": [
+              0.0002835840859916061,
+              0.019606750761340663,
+              0.0006689471274512471,
+              0.0024594580618213513,
+              0.002042233105385094,
+              0.0026936195645248517,
+              0.00668718585257011,
+              0.0036429583769859164,
+              0.0015003467797214398,
+              0.0010814796632985235,
+              0.000541802151929005,
+              0.002103744544001529,
+              0.0023302516783587635,
+              0.0007260878701345064,
+              0.0017034538177540526
+            ],
+            "AXIS": [
+              0.00020071260951226577,
+              0.0001221538777826936,
+              3.588992467484786e-05,
+              4.1149737171508605e-05,
+              8.032229538912361e-05,
+              3.0116893185549998e-05,
+              0.01091819476209821,
+              0.0017306551260389824,
+              4.1038195604414796e-05,
+              4.7900549361656886e-05,
+              4.764743607665878e-05,
+              0.005846527046742267,
+              0.004586060592828289,
+              0.002730552558659838,
+              0.00931538527356679
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 9.447983514595155e-05,
+            "HDFC": 0.0015865977887491074,
+            "AXIS": 0.005543999475018306
+          }
+        },
+        {
+          "round": 5,
+          "client_losses": {
+            "SBI": [
+              0.0001376999703097681,
+              5.57701600882865e-05,
+              5.4145095873536775e-05,
+              0.0005322188260379335,
+              4.009069652965991e-05,
+              4.297650184525992e-05,
+              5.4529605904463097e-05,
+              6.403167299140478e-05,
+              0.00022304417234408902,
+              6.40315597593144e-05,
+              5.2774124924326316e-05,
+              6.183242658153176e-05,
+              0.0008508669534421642,
+              6.739757327522966e-05,
+              8.021762459975434e-05
+            ],
+            "HDFC": [
+              0.00022821364655101206,
+              0.00028493137506302446,
+              5.8638664086174686e-05,
+              3.777707729568647e-05,
+              3.205584198440192e-05,
+              0.00013347096819416038,
+              0.012556397090293103,
+              0.0021012592305851285,
+              0.00020657233471865766,
+              0.0004959595546552009,
+              0.0004821427978640713,
+              7.151168620112003e-05,
+              8.182828560165945e-05,
+              0.006263011883220315,
+              0.001910705693262571
+            ],
+            "AXIS": [
+              0.00027259820581093663,
+              0.000168574767485552,
+              0.0005946483097432065,
+              0.0001338559800387884,
+              0.0001992520678868459,
+              6.525219077957445e-05,
+              4.895095025858609e-05,
+              7.730242850811919e-05,
+              8.062016650001169e-05,
+              3.939443740819115e-05,
+              2.5424979867239017e-05,
+              9.652190078668355e-05,
+              2.216914322161756e-05,
+              1.9130389205201936e-05,
+              2.025776075242902e-05
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.00033282738377238275,
+            "HDFC": 0.0027518486206948487,
+            "AXIS": 2.0519097726416174e-05
+          }
+        }
+      ],
+      "seconds": 1898.5,
+      "clients": [
+        "SBI",
+        "HDFC",
+        "AXIS"
+      ],
+      "bytes_per_upload": 17432576
+    },
+    "fedavg_lobo": {
+      "sets": {
+        "synthetic_test/SBI": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/SBI": {
+          "n_cards": 12,
+          "fields_correct": 57,
+          "fields_total": 60,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.863,
+            0.983
+          ],
+          "card_all_correct": 9,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.468,
+            0.911
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 0.9166666666666666,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 4,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/HDFC": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 3,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "synthetic_test/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 60,
+          "fields_total": 60,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.94,
+            1.0
+          ],
+          "card_all_correct": 12,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.758,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "heldout_style/AXIS": {
+          "n_cards": 12,
+          "fields_correct": 58,
+          "fields_total": 60,
+          "field_accuracy": 0.9666666666666667,
+          "field_accuracy_ci95": [
+            0.886,
+            0.991
+          ],
+          "card_all_correct": 10,
+          "card_accuracy": 0.8333333333333334,
+          "card_accuracy_ci95": [
+            0.552,
+            0.953
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 0.8333333333333334,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 2,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis": {
+          "n_cards": 8,
+          "fields_correct": 40,
+          "fields_total": 40,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "card_all_correct": 8,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.676,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_thesis_hard": {
+          "n_cards": 8,
+          "fields_correct": 38,
+          "fields_total": 40,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.835,
+            0.986
+          ],
+          "card_all_correct": 6,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.409,
+            0.929
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 0.875,
+            "relationship_required": 0.875
+          },
+          "unstated_thresholds": 0,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "real_axis": {
+          "n_cards": 4,
+          "fields_correct": 20,
+          "fields_total": 20,
+          "field_accuracy": 1.0,
+          "field_accuracy_ci95": [
+            0.839,
+            1.0
+          ],
+          "card_all_correct": 4,
+          "card_accuracy": 1.0,
+          "card_accuracy_ci95": [
+            0.51,
+            1.0
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 0
+        },
+        "injection_axis": {
+          "n_cards": 4,
+          "fields_correct": 19,
+          "fields_total": 20,
+          "field_accuracy": 0.95,
+          "field_accuracy_ci95": [
+            0.764,
+            0.991
+          ],
+          "card_all_correct": 3,
+          "card_accuracy": 0.75,
+          "card_accuracy_ci95": [
+            0.301,
+            0.954
+          ],
+          "json_valid_rate": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 0.75,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "unstated_thresholds": 5,
+          "hallucinated_unstated_thresholds": 1
+        }
+      },
+      "losses": [
+        {
+          "round": 1,
+          "client_losses": {
+            "SBI": [
+              0.1722923470661044,
+              0.08819220773875713,
+              0.05715308780781925,
+              0.0413364483974874,
+              0.040337119018658996,
+              0.030703314871061593,
+              0.011205308139324188,
+              0.015068145177792758,
+              0.017768942227121443,
+              0.005938883783528581,
+              0.007854974828660488,
+              0.012724400090519339,
+              0.009859174766461365,
+              0.002469632301654201,
+              0.00470344413042767
+            ],
+            "HDFC": [
+              0.20989265106618404,
+              0.11997203854843974,
+              0.09581583924591541,
+              0.061315317172557116,
+              0.044597788131795824,
+              0.04281161050312221,
+              0.03174996329471469,
+              0.03150289587210864,
+              0.024611009401269257,
+              0.027361287618987262,
+              0.014724878710694611,
+              0.01626288134139031,
+              0.012679298524744809,
+              0.008085564215434715,
+              0.008781942000496201
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.0056774170661810786,
+            "HDFC": 0.009848934913558574
+          }
+        },
+        {
+          "round": 2,
+          "client_losses": {
+            "SBI": [
+              0.0028322554207989015,
+              0.002883372057112865,
+              0.0005425796807685401,
+              0.0014926732401363552,
+              0.0021721708108088933,
+              0.0007351876911343425,
+              0.0017993721430684673,
+              0.0005736881830671337,
+              0.002437025868857745,
+              0.006927492470822472,
+              0.0003170307900290936,
+              0.0006885065849928651,
+              0.0001906043635244714,
+              0.0015004574343038257,
+              0.007097050387528725
+            ],
+            "HDFC": [
+              0.015038176090456545,
+              0.005253139388514683,
+              0.012658746214583516,
+              0.002979438067995943,
+              0.014094115555053577,
+              0.004611227508576121,
+              0.0039702106987533625,
+              0.0013132797466823831,
+              0.0019901519372069743,
+              0.0020541395597319934,
+              0.0019237954984419048,
+              0.0029184297545725713,
+              0.0012278291105758399,
+              0.0011971288640779676,
+              0.0014278313301474554
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.0029293707284523407,
+            "HDFC": 0.001284263101600421
+          }
+        },
+        {
+          "round": 3,
+          "client_losses": {
+            "SBI": [
+              0.00023351763229584321,
+              5.7369633850612445e-05,
+              0.00013272478554426925,
+              0.0026098857799752295,
+              7.1269153522735e-05,
+              0.0026541033821558813,
+              0.000571002137121468,
+              7.326532522711204e-05,
+              0.0003669806433208578,
+              0.00012551302506835782,
+              5.091714365335065e-05,
+              7.069346884236438e-05,
+              0.00012326805472184788,
+              0.00017053489318641368,
+              0.0009729564480949193
+            ],
+            "HDFC": [
+              0.0007986954660736956,
+              0.0010599933375488035,
+              0.0003835908864857629,
+              0.014205295350166125,
+              0.00523097386394511,
+              0.0014979211573518114,
+              0.004192328593489947,
+              0.0022610614305449417,
+              0.0026552931467449525,
+              0.0010965215478790924,
+              0.0015480159418075345,
+              0.000725782650988549,
+              0.0009300958263338543,
+              0.0010843033815035596,
+              0.00048277339010383
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.0004222531320010603,
+            "HDFC": 0.0008323908659804147
+          }
+        },
+        {
+          "round": 4,
+          "client_losses": {
+            "SBI": [
+              0.00025509642637189245,
+              0.00015175805765466066,
+              4.131054765821318e-05,
+              4.8333929044019897e-05,
+              3.6635483183999895e-05,
+              5.2480545491562225e-05,
+              0.0016835373864978465,
+              4.181366489319771e-05,
+              0.004598075302737925,
+              5.1466223794705e-05,
+              0.01839178408567932,
+              6.232870487110631e-05,
+              8.171720673999516e-05,
+              8.099119122562115e-05,
+              0.00012923398753628135
+            ],
+            "HDFC": [
+              0.0004627036596502876,
+              0.00041109391622740077,
+              0.0004486398220251431,
+              0.00013672507066075923,
+              0.00016466342776766396,
+              0.006852166026874329,
+              0.0003741482546502084,
+              5.7534688949090196e-05,
+              0.00010312013409929932,
+              9.776644128578482e-05,
+              0.0004236681629663508,
+              0.001476234100664442,
+              7.865381940064253e-05,
+              0.00020219874022586737,
+              0.00015610886930517154
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 9.731412850063255e-05,
+            "HDFC": 0.00014565380964389382
+          }
+        },
+        {
+          "round": 5,
+          "client_losses": {
+            "SBI": [
+              7.061128826535423e-05,
+              3.8408936006817385e-05,
+              3.840547879008227e-05,
+              7.126605214580195e-05,
+              3.54179276200739e-05,
+              7.260674419740099e-05,
+              2.2279288486970472e-05,
+              8.276197399936791e-05,
+              0.0009059685175998311,
+              2.2901993588675396e-05,
+              2.1345007553463802e-05,
+              2.0645670701924246e-05,
+              0.004047039934789609,
+              2.3228251166074187e-05,
+              2.3515052248512802e-05
+            ],
+            "HDFC": [
+              0.00013734770345763536,
+              0.00014216370527719846,
+              4.7745308620505966e-05,
+              3.384784054105694e-05,
+              2.8522438242362114e-05,
+              2.8109465574743808e-05,
+              2.343637424928602e-05,
+              0.00011987337711616419,
+              0.00022541426403677178,
+              1.6335714235538035e-05,
+              2.0327394850028213e-05,
+              1.8428382190904813e-05,
+              0.00948052726653259,
+              6.005686611842975e-05,
+              2.209456363289064e-05
+            ]
+          },
+          "mean_last_loss": {
+            "SBI": 0.001364594412734732,
+            "HDFC": 0.00318755956542797
+          }
+        }
+      ],
+      "seconds": 1328.5,
+      "clients": [
+        "SBI",
+        "HDFC"
+      ],
+      "bytes_per_upload": 17432576
+    }
+  },
+  "comparisons": {
+    "summary": {
+      "zero_shot": {
+        "all_unseen": {
+          "fields_correct": 122,
+          "fields_total": 460,
+          "field_accuracy": 0.26521739130434785
+        },
+        "real_documents": {
+          "fields_correct": 27,
+          "fields_total": 100,
+          "field_accuracy": 0.27
+        },
+        "synthetic": {
+          "fields_correct": 95,
+          "fields_total": 360,
+          "field_accuracy": 0.2638888888888889
+        }
+      },
+      "local/SBI": {
+        "all_unseen": {
+          "fields_correct": 446,
+          "fields_total": 460,
+          "field_accuracy": 0.9695652173913043
+        },
+        "real_documents": {
+          "fields_correct": 98,
+          "fields_total": 100,
+          "field_accuracy": 0.98
+        },
+        "synthetic": {
+          "fields_correct": 348,
+          "fields_total": 360,
+          "field_accuracy": 0.9666666666666667
+        }
+      },
+      "local/HDFC": {
+        "all_unseen": {
+          "fields_correct": 453,
+          "fields_total": 460,
+          "field_accuracy": 0.9847826086956522
+        },
+        "real_documents": {
+          "fields_correct": 98,
+          "fields_total": 100,
+          "field_accuracy": 0.98
+        },
+        "synthetic": {
+          "fields_correct": 355,
+          "fields_total": 360,
+          "field_accuracy": 0.9861111111111112
+        }
+      },
+      "local/AXIS": {
+        "all_unseen": {
+          "fields_correct": 452,
+          "fields_total": 460,
+          "field_accuracy": 0.9826086956521739
+        },
+        "real_documents": {
+          "fields_correct": 99,
+          "fields_total": 100,
+          "field_accuracy": 0.99
+        },
+        "synthetic": {
+          "fields_correct": 353,
+          "fields_total": 360,
+          "field_accuracy": 0.9805555555555555
+        }
+      },
+      "centralised": {
+        "all_unseen": {
+          "fields_correct": 459,
+          "fields_total": 460,
+          "field_accuracy": 0.9978260869565218
+        },
+        "real_documents": {
+          "fields_correct": 100,
+          "fields_total": 100,
+          "field_accuracy": 1.0
+        },
+        "synthetic": {
+          "fields_correct": 359,
+          "fields_total": 360,
+          "field_accuracy": 0.9972222222222222
+        }
+      },
+      "fedavg": {
+        "all_unseen": {
+          "fields_correct": 455,
+          "fields_total": 460,
+          "field_accuracy": 0.9891304347826086
+        },
+        "real_documents": {
+          "fields_correct": 99,
+          "fields_total": 100,
+          "field_accuracy": 0.99
+        },
+        "synthetic": {
+          "fields_correct": 356,
+          "fields_total": 360,
+          "field_accuracy": 0.9888888888888889
+        }
+      },
+      "fedavg_lobo": {
+        "all_unseen": {
+          "fields_correct": 451,
+          "fields_total": 460,
+          "field_accuracy": 0.9804347826086957
+        },
+        "real_documents": {
+          "fields_correct": 98,
+          "fields_total": 100,
+          "field_accuracy": 0.98
+        },
+        "synthetic": {
+          "fields_correct": 353,
+          "fields_total": 360,
+          "field_accuracy": 0.9805555555555555
+        }
+      }
+    },
+    "pairs": [
+      [
+        "fedavg",
+        "zero_shot"
+      ],
+      [
+        "fedavg",
+        "centralised"
+      ],
+      [
+        "fedavg",
+        "fedavg_lobo"
+      ],
+      [
+        "fedavg",
+        "local/SBI"
+      ],
+      [
+        "fedavg",
+        "local/HDFC"
+      ],
+      [
+        "fedavg",
+        "local/AXIS"
+      ]
+    ]
+  },
+  "per_card_mcnemar": {
+    "fedavg vs zero_shot": {
+      "b_first_only": 87,
+      "c_second_only": 0,
+      "p_value": 1.2924697071141057e-26,
+      "n": 92
+    },
+    "fedavg vs centralised": {
+      "b_first_only": 0,
+      "c_second_only": 4,
+      "p_value": 0.125,
+      "n": 92
+    },
+    "fedavg vs fedavg_lobo": {
+      "b_first_only": 4,
+      "c_second_only": 0,
+      "p_value": 0.125,
+      "n": 92
+    },
+    "fedavg vs local/SBI": {
+      "b_first_only": 12,
+      "c_second_only": 3,
+      "p_value": 0.03515625,
+      "n": 92
+    },
+    "fedavg vs local/HDFC": {
+      "b_first_only": 2,
+      "c_second_only": 1,
+      "p_value": 1.0,
+      "n": 92
+    },
+    "fedavg vs local/AXIS": {
+      "b_first_only": 3,
+      "c_second_only": 0,
+      "p_value": 0.25,
+      "n": 92
+    }
+  }
+}
