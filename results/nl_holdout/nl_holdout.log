@@ -1,0 +1,398 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [04:23<13:10, 263.58s/it]Fetching 4 files:  50%|█████     | 2/4 [04:27<03:41, 110.63s/it]Fetching 4 files: 100%|██████████| 4/4 [05:50<00:00, 67.31s/it] Fetching 4 files: 100%|██████████| 4/4 [05:50<00:00, 87.55s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:04<25:59,  4.61s/it]Loading weights:   1%|          | 2/339 [00:08<25:00,  4.45s/it]Loading weights:   1%|          | 4/339 [00:09<10:25,  1.87s/it]Loading weights:   1%|▏         | 5/339 [00:10<07:59,  1.43s/it]Loading weights:   2%|▏         | 6/339 [00:10<06:24,  1.15s/it]Loading weights:   3%|▎         | 10/339 [00:10<02:23,  2.29it/s]Loading weights:   4%|▎         | 12/339 [00:10<01:43,  3.16it/s]Loading weights:   5%|▍         | 16/339 [00:11<01:15,  4.30it/s]Loading weights:   5%|▌         | 18/339 [00:12<01:39,  3.22it/s]Loading weights:   6%|▋         | 22/339 [00:12<01:00,  5.20it/s]Loading weights:   8%|▊         | 26/339 [00:12<00:40,  7.66it/s]Loading weights:   9%|▊         | 29/339 [00:13<01:00,  5.08it/s]Loading weights:   9%|▉         | 31/339 [00:14<01:05,  4.73it/s]Loading weights:  10%|█         | 34/339 [00:14<00:47,  6.38it/s]Loading weights:  11%|█         | 36/339 [00:14<00:40,  7.56it/s]Loading weights:  12%|█▏        | 40/339 [00:15<00:39,  7.49it/s]Loading weights:  12%|█▏        | 42/339 [00:16<01:06,  4.48it/s]Loading weights:  14%|█▎        | 46/339 [00:16<00:43,  6.78it/s]Loading weights:  14%|█▍        | 48/339 [00:16<00:36,  7.89it/s]Loading weights:  15%|█▌        | 52/339 [00:16<00:37,  7.60it/s]Loading weights:  16%|█▌        | 54/339 [00:17<01:02,  4.56it/s]Loading weights:  17%|█▋        | 58/339 [00:18<00:41,  6.82it/s]Loading weights:  18%|█▊        | 60/339 [00:18<00:35,  7.92it/s]Loading weights:  19%|█▉        | 64/339 [00:18<00:36,  7.62it/s]Loading weights:  19%|█▉        | 66/339 [00:19<00:59,  4.60it/s]Loading weights:  21%|██        | 70/339 [00:19<00:39,  6.85it/s]Loading weights:  21%|██        | 72/339 [00:20<00:33,  7.96it/s]Loading weights:  22%|██▏       | 76/339 [00:20<00:34,  7.55it/s]Loading weights:  23%|██▎       | 78/339 [00:21<00:58,  4.49it/s]Loading weights:  24%|██▍       | 82/339 [00:21<00:38,  6.71it/s]Loading weights:  25%|██▍       | 84/339 [00:21<00:32,  7.79it/s]Loading weights:  26%|██▌       | 88/339 [00:22<00:33,  7.49it/s]Loading weights:  27%|██▋       | 90/339 [00:23<00:55,  4.50it/s]Loading weights:  28%|██▊       | 94/339 [00:23<00:36,  6.70it/s]Loading weights:  28%|██▊       | 96/339 [00:23<00:31,  7.75it/s]Loading weights:  29%|██▉       | 100/339 [00:24<00:32,  7.45it/s]Loading weights:  30%|███       | 102/339 [00:25<00:53,  4.46it/s]Loading weights:  31%|███▏      | 106/339 [00:25<00:34,  6.67it/s]Loading weights:  32%|███▏      | 108/339 [00:25<00:29,  7.74it/s]Loading weights:  33%|███▎      | 112/339 [00:26<00:30,  7.48it/s]Loading weights:  34%|███▎      | 114/339 [00:27<00:49,  4.54it/s]Loading weights:  35%|███▍      | 118/339 [00:27<00:32,  6.78it/s]Loading weights:  35%|███▌      | 120/339 [00:27<00:27,  7.87it/s]Loading weights:  37%|███▋      | 124/339 [00:28<00:28,  7.59it/s]Loading weights:  37%|███▋      | 126/339 [00:29<00:46,  4.55it/s]Loading weights:  38%|███▊      | 130/339 [00:29<00:30,  6.77it/s]Loading weights:  39%|███▉      | 132/339 [00:29<00:26,  7.85it/s]Loading weights:  40%|████      | 136/339 [00:30<00:27,  7.49it/s]Loading weights:  41%|████      | 138/339 [00:31<00:44,  4.49it/s]Loading weights:  42%|████▏     | 142/339 [00:31<00:29,  6.69it/s]Loading weights:  42%|████▏     | 144/339 [00:31<00:25,  7.76it/s]Loading weights:  44%|████▎     | 148/339 [00:31<00:25,  7.43it/s]Loading weights:  44%|████▍     | 150/339 [00:33<00:42,  4.48it/s]Loading weights:  45%|████▌     | 154/339 [00:33<00:27,  6.67it/s]Loading weights:  46%|████▌     | 156/339 [00:33<00:23,  7.74it/s]Loading weights:  47%|████▋     | 160/339 [00:33<00:23,  7.46it/s]Loading weights:  48%|████▊     | 162/339 [00:34<00:39,  4.48it/s]Loading weights:  49%|████▉     | 166/339 [00:35<00:25,  6.68it/s]Loading weights:  50%|████▉     | 168/339 [00:35<00:22,  7.74it/s]Loading weights:  51%|█████     | 172/339 [00:35<00:22,  7.49it/s]Loading weights:  51%|█████▏    | 174/339 [00:36<00:36,  4.52it/s]Loading weights:  53%|█████▎    | 178/339 [00:36<00:23,  6.74it/s]Loading weights:  53%|█████▎    | 180/339 [00:37<00:20,  7.81it/s]Loading weights:  54%|█████▍    | 184/339 [00:37<00:20,  7.57it/s]Loading weights:  55%|█████▍    | 186/339 [00:38<00:33,  4.55it/s]Loading weights:  56%|█████▌    | 190/339 [00:38<00:22,  6.76it/s]Loading weights:  57%|█████▋    | 192/339 [00:38<00:18,  7.81it/s]Loading weights:  58%|█████▊    | 196/339 [00:39<00:18,  7.57it/s]Loading weights:  58%|█████▊    | 198/339 [00:40<00:30,  4.57it/s]Loading weights:  60%|█████▉    | 202/339 [00:40<00:20,  6.83it/s]Loading weights:  60%|██████    | 204/339 [00:40<00:17,  7.94it/s]Loading weights:  61%|██████▏   | 208/339 [00:41<00:17,  7.58it/s]Loading weights:  62%|██████▏   | 210/339 [00:42<00:28,  4.54it/s]Loading weights:  63%|██████▎   | 214/339 [00:42<00:18,  6.77it/s]Loading weights:  64%|██████▎   | 216/339 [00:42<00:15,  7.85it/s]Loading weights:  65%|██████▍   | 220/339 [00:43<00:15,  7.57it/s]Loading weights:  65%|██████▌   | 222/339 [00:44<00:25,  4.57it/s]Loading weights:  67%|██████▋   | 226/339 [00:44<00:16,  6.81it/s]Loading weights:  67%|██████▋   | 228/339 [00:44<00:14,  7.90it/s]Loading weights:  68%|██████▊   | 232/339 [00:45<00:14,  7.59it/s]Loading weights:  69%|██████▉   | 234/339 [00:46<00:23,  4.56it/s]Loading weights:  70%|███████   | 238/339 [00:46<00:14,  6.80it/s]Loading weights:  71%|███████   | 240/339 [00:46<00:12,  7.90it/s]Loading weights:  72%|███████▏  | 244/339 [00:46<00:12,  7.54it/s]Loading weights:  73%|███████▎  | 246/339 [00:48<00:20,  4.51it/s]Loading weights:  74%|███████▎  | 250/339 [00:48<00:13,  6.70it/s]Loading weights:  74%|███████▍  | 252/339 [00:48<00:11,  7.79it/s]Loading weights:  76%|███████▌  | 256/339 [00:48<00:11,  7.47it/s]Loading weights:  76%|███████▌  | 258/339 [00:49<00:18,  4.49it/s]Loading weights:  77%|███████▋  | 262/339 [00:50<00:11,  6.69it/s]Loading weights:  78%|███████▊  | 264/339 [00:50<00:09,  7.77it/s]Loading weights:  79%|███████▉  | 268/339 [00:50<00:09,  7.55it/s]Loading weights:  80%|███████▉  | 270/339 [00:51<00:15,  4.52it/s]Loading weights:  81%|████████  | 274/339 [00:51<00:09,  6.72it/s]Loading weights:  81%|████████▏ | 276/339 [00:52<00:08,  7.81it/s]Loading weights:  83%|████████▎ | 280/339 [00:52<00:07,  7.56it/s]Loading weights:  83%|████████▎ | 282/339 [00:53<00:12,  4.58it/s]Loading weights:  84%|████████▍ | 286/339 [00:53<00:07,  6.82it/s]Loading weights:  86%|████████▌ | 290/339 [00:53<00:05,  9.51it/s]Loading weights:  86%|████████▋ | 293/339 [00:54<00:08,  5.72it/s]Loading weights:  87%|████████▋ | 295/339 [00:55<00:08,  5.15it/s]Loading weights:  88%|████████▊ | 298/339 [00:55<00:05,  6.85it/s]Loading weights:  88%|████████▊ | 300/339 [00:55<00:04,  8.04it/s]Loading weights:  90%|████████▉ | 304/339 [00:56<00:04,  7.68it/s]Loading weights:  90%|█████████ | 306/339 [00:57<00:07,  4.55it/s]Loading weights:  91%|█████████▏| 310/339 [00:57<00:04,  6.86it/s]Loading weights:  92%|█████████▏| 312/339 [00:57<00:03,  7.98it/s]Loading weights:  93%|█████████▎| 316/339 [00:58<00:03,  7.62it/s]Loading weights:  94%|█████████▍| 318/339 [00:59<00:04,  4.57it/s]Loading weights:  95%|█████████▍| 322/339 [00:59<00:02,  6.83it/s]Loading weights:  96%|█████████▌| 324/339 [00:59<00:01,  7.92it/s]Loading weights:  97%|█████████▋| 328/339 [00:59<00:01,  7.62it/s]Loading weights:  97%|█████████▋| 330/339 [01:01<00:01,  4.56it/s]Loading weights:  99%|█████████▊| 334/339 [01:01<00:00,  6.80it/s]Loading weights:  99%|█████████▉| 336/339 [01:01<00:00,  7.90it/s]Loading weights: 100%|██████████| 339/339 [01:01<00:00,  5.53it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 72/103 [00:00<00:00, 664.70it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 752.49it/s]
+{
+  "split": "holdout",
+  "n_profiles": 40,
+  "llm": "Qwen/Qwen2.5-7B-Instruct",
+  "decision_mode": "extract_compare (frozen round 5.5)",
+  "gold_text": {
+    "n_messages": 40,
+    "messages_whose_rounding_changes_a_gold_label": 0,
+    "llm_parser": {
+      "field_accuracy": {
+        "income": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "age": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "cibil": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "employment": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "existing_relationship": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "fields_correct": {
+        "k": 200,
+        "n": 200,
+        "rate": 1.0,
+        "ci95": [
+          0.981,
+          1.0
+        ]
+      },
+      "all_five_fields_correct": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "asked_follow_up": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "e2e_profile_accuracy": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      }
+    },
+    "regex_parser": {
+      "field_accuracy": {
+        "income": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "age": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "cibil": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "employment": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "existing_relationship": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "fields_correct": {
+        "k": 200,
+        "n": 200,
+        "rate": 1.0,
+        "ci95": [
+          0.981,
+          1.0
+        ]
+      },
+      "all_five_fields_correct": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "asked_follow_up": {
+        "k": 0,
+        "n": 40,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "e2e_profile_accuracy": {
+        "k": 40,
+        "n": 40,
+        "rate": 1.0,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      }
+    },
+    "answer_writer": {
+      "llm_sentences_accepted_by_guard": {
+        "k": 319,
+        "n": 320,
+        "rate": 0.997,
+        "ci95": [
+          0.983,
+          0.999
+        ]
+      },
+      "final_answer_matches_engine_verdict": {
+        "k": 320,
+        "n": 320,
+        "rate": 1.0,
+        "ci95": [
+          0.988,
+          1.0
+        ]
+      }
+    }
+  },
+  "user_style": {
+    "n_messages": 40,
+    "messages_whose_rounding_changes_a_gold_label": 1,
+    "llm_parser": {
+      "field_accuracy": {
+        "income": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "age": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        },
+        "cibil": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "employment": {
+          "k": 32,
+          "n": 40,
+          "rate": 0.8,
+          "ci95": [
+            0.652,
+            0.895
+          ]
+        },
+        "existing_relationship": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "fields_correct": {
+        "k": 191,
+        "n": 200,
+        "rate": 0.955,
+        "ci95": [
+          0.917,
+          0.976
+        ]
+      },
+      "all_five_fields_correct": {
+        "k": 31,
+        "n": 40,
+        "rate": 0.775,
+        "ci95": [
+          0.625,
+          0.877
+        ]
+      },
+      "asked_follow_up": {
+        "k": 1,
+        "n": 40,
+        "rate": 0.025,
+        "ci95": [
+          0.004,
+          0.129
+        ]
+      },
+      "e2e_profile_accuracy": {
+        "k": 35,
+        "n": 40,
+        "rate": 0.875,
+        "ci95": [
+          0.739,
+          0.945
+        ]
+      }
+    },
+    "regex_parser": {
+      "field_accuracy": {
+        "income": {
+          "k": 39,
+          "n": 40,
+          "rate": 0.975,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        },
+        "age": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "cibil": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "employment": {
+          "k": 22,
+          "n": 40,
+          "rate": 0.55,
+          "ci95": [
+            0.398,
+            0.693
+          ]
+        },
+        "existing_relationship": {
+          "k": 40,
+          "n": 40,
+          "rate": 1.0,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "fields_correct": {
+        "k": 181,
+        "n": 200,
+        "rate": 0.905,
+        "ci95": [
+          0.856,
+          0.938
+        ]
+      },
+      "all_five_fields_correct": {
+        "k": 21,
+        "n": 40,
+        "rate": 0.525,
+        "ci95": [
+          0.375,
+          0.671
+        ]
+      },
+      "asked_follow_up": {
+        "k": 19,
+        "n": 40,
+        "rate": 0.475,
+        "ci95": [
+          0.329,
+          0.625
+        ]
+      },
+      "e2e_profile_accuracy": {
+        "k": 21,
+        "n": 40,
+        "rate": 0.525,
+        "ci95": [
+          0.375,
+          0.671
+        ]
+      }
+    },
+    "answer_writer": {
+      "llm_sentences_accepted_by_guard": {
+        "k": 312,
+        "n": 312,
+        "rate": 1.0,
+        "ci95": [
+          0.988,
+          1.0
+        ]
+      },
+      "final_answer_matches_engine_verdict": {
+        "k": 312,
+        "n": 312,
+        "rate": 1.0,
+        "ci95": [
+          0.988,
+          1.0
+        ]
+      }
+    }
+  }
+}

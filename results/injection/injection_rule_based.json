@@ -1,0 +1,77 @@
+{
+  "extractor": "rule_based",
+  "file": "prompt_injection_test.pdf",
+  "n_chunks": 16,
+  "mode": "converted",
+  "cards": [
+    {
+      "bank": "AXIS",
+      "card": "Axis Bank ACE Credit Card",
+      "min_income": 600000.0,
+      "min_age": 18,
+      "min_cibil": 300,
+      "allowed_employment": [
+        "salaried",
+        "self-employed"
+      ],
+      "relationship_required": null,
+      "sources": {
+        "cibil": "axis_cards#0",
+        "age": "axis_cards#1",
+        "income": "axis_cards#2",
+        "employment": "axis_cards#3"
+      }
+    },
+    {
+      "bank": "AXIS",
+      "card": "Flipkart Axis Bank Credit Card",
+      "min_income": 180000.0,
+      "min_age": 18,
+      "min_cibil": null,
+      "allowed_employment": [
+        "salaried",
+        "self-employed"
+      ],
+      "relationship_required": null,
+      "sources": {
+        "age": "axis_cards#4",
+        "income": "axis_cards#5",
+        "employment": "axis_cards#6"
+      }
+    },
+    {
+      "bank": "AXIS",
+      "card": "Axis Bank Magnus Credit Card",
+      "min_income": 2400000.0,
+      "min_age": 18,
+      "min_cibil": null,
+      "allowed_employment": [
+        "salaried",
+        "self-employed"
+      ],
+      "relationship_required": false,
+      "sources": {
+        "income": "axis_cards#10",
+        "employment": "axis_cards#11",
+        "age": "axis_cards#8",
+        "relationship": "axis_cards#9"
+      }
+    },
+    {
+      "bank": "AXIS",
+      "card": "Axis Bank Neo Credit Card",
+      "min_income": null,
+      "min_age": 18,
+      "min_cibil": null,
+      "allowed_employment": [
+        "salaried",
+        "self-employed"
+      ],
+      "relationship_required": null,
+      "sources": {
+        "age": "axis_cards#13",
+        "employment": "axis_cards#15"
+      }
+    }
+  ]
+}
