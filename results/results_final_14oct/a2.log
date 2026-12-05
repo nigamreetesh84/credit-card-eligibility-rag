@@ -1,0 +1,5 @@
+=== A2: top-k sweep (rules kept per card) ===
+  top_k=1: accuracy=0.150
+  top_k=2: accuracy=0.050
+  top_k=3: accuracy=0.350
+  top_k=4: accuracy=0.350

@@ -1,0 +1,8 @@
+=== A7: LLM decides vs LLM extracts + code compares ===
+  llm_decides: {'profile_accuracy': 0.425, 'profile_accuracy_ci95': [0.285, 0.578], 'cards_returned_rate': 1.0, 'card_accuracy_on_returned': 0.89375}
+  extract_compare: {'profile_accuracy': 1.0, 'profile_accuracy_ci95': [0.912, 1.0], 'cards_returned_rate': 1.0, 'card_accuracy_on_returned': 1.0}
+  extract_compare_ungrounded: {'profile_accuracy': 0.0, 'profile_accuracy_ci95': [0.0, 0.088], 'cards_returned_rate': 0.875, 'card_accuracy_on_returned': 0.8357142857142857}
+  llm_vs_extract_compare_mcnemar: b=23 c=0 p=2.384e-07
+  extract_compare_grounded_vs_ungrounded_mcnemar: b=40 c=0 p=6.984e-10
+  extraction_grounded: field_accuracy=1.000 per_field={'min_income': 1.0, 'min_age': 1.0, 'min_cibil': 1.0, 'allowed_employment': 1.0, 'relationship_required': 1.0}
+  extraction_ungrounded: field_accuracy=0.257 per_field={'min_income': 0.0, 'min_age': 0.2857142857142857, 'min_cibil': 0.14285714285714285, 'allowed_employment': 0.14285714285714285, 'relationship_required': 0.7142857142857143}

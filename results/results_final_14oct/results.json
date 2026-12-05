@@ -1,0 +1,325 @@
+{
+  "runs": [
+    {
+      "timestamp_utc": "2026-10-14T12:25:03+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "test",
+      "limit": 0,
+      "n_profiles": 40,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A1",
+        "RQ1",
+        "RQ2",
+        "RQ4"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-10-14T12:56:39+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "test",
+      "limit": 20,
+      "n_profiles": 20,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A3"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-10-14T13:11:50+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "test",
+      "limit": 20,
+      "n_profiles": 20,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A5"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-10-14T13:26:15+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "test",
+      "limit": 20,
+      "n_profiles": 20,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A2"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-10-14T13:52:15+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "test",
+      "limit": 40,
+      "n_profiles": 40,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A6"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-10-14T14:21:33+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "test",
+      "limit": 20,
+      "n_profiles": 20,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A4"
+      ]
+    }
+  ],
+  "arms": {
+    "A1": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T12:25:03+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 1859.4
+      },
+      "result": {
+        "grounded_accuracy": 0.4,
+        "ungrounded_accuracy": 0.0,
+        "b_grounded_fixes": 16,
+        "c_grounded_breaks": 0,
+        "mcnemar_statistic": 0.0,
+        "mcnemar_pvalue": 3.0517578125e-05,
+        "relative_error_reduction_vs_ungrounded": 0.4,
+        "meets_stretch_target": false,
+        "verdict": "HYPOTHESIS SUPPORTED",
+        "n_profiles": 40,
+        "grounded_cards_returned_rate": 1.0,
+        "ungrounded_cards_returned_rate": 0.71875
+      }
+    },
+    "RQ1": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T12:25:03+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 4.6
+      },
+      "result": {
+        "precision": 0.9534883720930233,
+        "recall": 0.5540540540540541,
+        "f1": 0.7008547008547009,
+        "accuracy": 0.890625,
+        "cards_returned_rate": 1.0,
+        "positive_rate_gold": 0.23125,
+        "positive_rate_predicted": 0.134375,
+        "majority_class_accuracy": 0.76875,
+        "per_card": {
+          "SBI SimplyCLICK": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": 36
+          },
+          "SBI SimplySAVE": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 1,
+            "tn": 25
+          },
+          "SBI Prime": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "tn": 37
+          },
+          "SBI Elite": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 39
+          },
+          "HDFC MoneyBack+": {
+            "tp": 23,
+            "fp": 1,
+            "fn": 15,
+            "tn": 1
+          },
+          "HDFC Millennia": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 6,
+            "tn": 31
+          },
+          "HDFC Regalia": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "tn": 36
+          },
+          "HDFC Diners Club Black": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 39
+          }
+        }
+      }
+    },
+    "RQ2": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T12:25:03+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 4.5
+      },
+      "result": {
+        "mean_context_precision": 1.0,
+        "mean_context_recall": 1.0
+      }
+    },
+    "RQ4": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T12:25:03+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 5.2
+      },
+      "result": {
+        "label_consistency_rate": 0.4,
+        "citation_validity_rate": 0.9875
+      }
+    },
+    "A3": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T12:56:39+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 20,
+        "n_profiles": 20,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 890.1
+      },
+      "result": {
+        "prompt_pattern_on_accuracy": 0.35,
+        "prompt_pattern_off_accuracy": 0.75
+      }
+    },
+    "A5": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T13:11:50+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 20,
+        "n_profiles": 20,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 843.7
+      },
+      "result": {
+        "fine_grained_1_rule_per_chunk_accuracy": 0.35,
+        "coarse_multi_rule_per_chunk_accuracy": 0.85
+      }
+    },
+    "A2": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T13:26:15+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 20,
+        "n_profiles": 20,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 1537.8
+      },
+      "result": {
+        "1": 0.15,
+        "2": 0.05,
+        "3": 0.35,
+        "4": 0.35
+      }
+    },
+    "A6": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T13:52:15+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 40,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 1735.9
+      },
+      "result": {
+        "normal_accuracy": 0.35,
+        "reworded_accuracy": 0.7,
+        "normal_n": 20,
+        "reworded_n": 20
+      }
+    },
+    "A4": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T14:21:33+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "test",
+        "limit": 20,
+        "n_profiles": 20,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 530.6
+      },
+      "result": {
+        "Qwen/Qwen2.5-3B-Instruct": 0.05,
+        "Qwen/Qwen2.5-7B-Instruct": 0.35
+      }
+    }
+  }
+}

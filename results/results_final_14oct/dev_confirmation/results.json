@@ -1,0 +1,161 @@
+{
+  "runs": [
+    {
+      "timestamp_utc": "2026-10-14T14:30:47+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "top_k": 4,
+      "split": "dev",
+      "limit": 40,
+      "n_profiles": 40,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A1",
+        "RQ1",
+        "RQ2",
+        "RQ4"
+      ]
+    }
+  ],
+  "arms": {
+    "A1": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T14:30:47+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "dev",
+        "limit": 40,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 2346.7
+      },
+      "result": {
+        "grounded_accuracy": 0.225,
+        "ungrounded_accuracy": 0.0,
+        "b_grounded_fixes": 9,
+        "c_grounded_breaks": 0,
+        "mcnemar_statistic": 0.0,
+        "mcnemar_pvalue": 0.00390625,
+        "relative_error_reduction_vs_ungrounded": 0.22499999999999998,
+        "meets_stretch_target": false,
+        "verdict": "HYPOTHESIS SUPPORTED",
+        "n_profiles": 40,
+        "grounded_cards_returned_rate": 1.0,
+        "ungrounded_cards_returned_rate": 0.675
+      }
+    },
+    "RQ1": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T14:30:47+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "dev",
+        "limit": 40,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 4.5
+      },
+      "result": {
+        "precision": 0.7941176470588235,
+        "recall": 0.35526315789473684,
+        "f1": 0.4909090909090909,
+        "accuracy": 0.825,
+        "cards_returned_rate": 1.0,
+        "positive_rate_gold": 0.2375,
+        "positive_rate_predicted": 0.10625,
+        "majority_class_accuracy": 0.7625,
+        "per_card": {
+          "SBI SimplyCLICK": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "tn": 37
+          },
+          "SBI SimplySAVE": {
+            "tp": 13,
+            "fp": 5,
+            "fn": 5,
+            "tn": 17
+          },
+          "SBI Prime": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 5,
+            "tn": 34
+          },
+          "SBI Elite": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 39
+          },
+          "HDFC MoneyBack+": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 22,
+            "tn": 7
+          },
+          "HDFC Millennia": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 8,
+            "tn": 29
+          },
+          "HDFC Regalia": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 5,
+            "tn": 35
+          },
+          "HDFC Diners Club Black": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 39
+          }
+        }
+      }
+    },
+    "RQ2": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T14:30:47+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "dev",
+        "limit": 40,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 4.4
+      },
+      "result": {
+        "mean_context_precision": 1.0,
+        "mean_context_recall": 1.0
+      }
+    },
+    "RQ4": {
+      "meta": {
+        "timestamp_utc": "2026-10-14T14:30:47+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "top_k": 4,
+        "split": "dev",
+        "limit": 40,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 5.2
+      },
+      "result": {
+        "label_consistency_rate": 0.225,
+        "citation_validity_rate": 0.990625
+      }
+    }
+  }
+}

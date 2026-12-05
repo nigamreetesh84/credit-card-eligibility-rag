@@ -1,0 +1,3 @@
+=== A3: prompt pattern on/off ===
+  prompt_pattern_on_accuracy: 0.350
+  prompt_pattern_off_accuracy: 0.750

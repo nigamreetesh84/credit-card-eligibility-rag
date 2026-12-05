@@ -1,0 +1,475 @@
+{
+  "runs": [
+    {
+      "timestamp_utc": "2026-11-06T16:01:52+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "decision_mode": "llm",
+      "top_k": 4,
+      "split": "test",
+      "limit": 0,
+      "n_profiles": 40,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A7"
+      ]
+    }
+  ],
+  "arms": {
+    "A7": {
+      "meta": {
+        "timestamp_utc": "2026-11-06T16:01:52+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "decision_mode": "llm",
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 116.0
+      },
+      "result": {
+        "llm_decides": {
+          "profile_accuracy": 0.4,
+          "profile_accuracy_ci95": [
+            0.263,
+            0.554
+          ],
+          "cards_returned_rate": 1.0,
+          "card_accuracy_on_returned": 0.890625
+        },
+        "extract_compare": {
+          "profile_accuracy": 1.0,
+          "profile_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "cards_returned_rate": 1.0,
+          "card_accuracy_on_returned": 1.0
+        },
+        "extract_compare_ungrounded": {
+          "profile_accuracy": 0.075,
+          "profile_accuracy_ci95": [
+            0.026,
+            0.199
+          ],
+          "cards_returned_rate": 1.0,
+          "card_accuracy_on_returned": 0.746875
+        },
+        "llm_vs_extract_compare_mcnemar": {
+          "grounded_accuracy": 1.0,
+          "grounded_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "ungrounded_accuracy": 0.4,
+          "ungrounded_accuracy_ci95": [
+            0.263,
+            0.554
+          ],
+          "b_grounded_fixes": 24,
+          "c_grounded_breaks": 0,
+          "discordant_pairs": 24,
+          "mcnemar_exact_binomial": true,
+          "mcnemar_statistic": 0.0,
+          "mcnemar_pvalue": 1.1920928955078125e-07,
+          "accuracy_difference": 0.6,
+          "relative_error_reduction_vs_ungrounded": 1.0,
+          "relative_error_reduction_note": "",
+          "meets_stretch_target": true,
+          "verdict": "HYPOTHESIS SUPPORTED"
+        },
+        "extract_compare_grounded_vs_ungrounded_mcnemar": {
+          "grounded_accuracy": 1.0,
+          "grounded_accuracy_ci95": [
+            0.912,
+            1.0
+          ],
+          "ungrounded_accuracy": 0.075,
+          "ungrounded_accuracy_ci95": [
+            0.026,
+            0.199
+          ],
+          "b_grounded_fixes": 37,
+          "c_grounded_breaks": 0,
+          "discordant_pairs": 37,
+          "mcnemar_exact_binomial": false,
+          "mcnemar_statistic": 35.027027027027025,
+          "mcnemar_pvalue": 3.2516061726496955e-09,
+          "accuracy_difference": 0.925,
+          "relative_error_reduction_vs_ungrounded": 1.0,
+          "relative_error_reduction_note": "",
+          "meets_stretch_target": true,
+          "verdict": "HYPOTHESIS SUPPORTED"
+        },
+        "extraction_grounded": {
+          "cards_extracted": 8,
+          "cards_expected": 8,
+          "field_accuracy": 1.0,
+          "per_field_accuracy": {
+            "min_income": 1.0,
+            "min_age": 1.0,
+            "min_cibil": 1.0,
+            "allowed_employment": 1.0,
+            "relationship_required": 1.0
+          },
+          "per_card": {
+            "HDFC MoneyBack+": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "HDFC Millennia": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "HDFC Regalia": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "HDFC Diners Club Black": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "SBI SimplyCLICK": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "SBI SimplySAVE": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "SBI Prime": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "SBI Elite": {
+              "min_income": true,
+              "min_age": true,
+              "min_cibil": true,
+              "allowed_employment": true,
+              "relationship_required": true
+            }
+          },
+          "extracted": {
+            "HDFC|HDFC MoneyBack+": {
+              "min_income": 250000.0,
+              "min_age": 18,
+              "min_cibil": 650,
+              "allowed_employment": [
+                "business owner",
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": null,
+              "sources": {
+                "income": "hdfc_cards#0",
+                "age": "hdfc_cards#1",
+                "cibil": "hdfc_cards#1",
+                "employment": "hdfc_cards#2"
+              }
+            },
+            "HDFC|HDFC Millennia": {
+              "min_income": 350000.0,
+              "min_age": 21,
+              "min_cibil": 700,
+              "allowed_employment": [
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": null,
+              "sources": {
+                "income": "hdfc_cards#3",
+                "age": "hdfc_cards#4",
+                "cibil": "hdfc_cards#4",
+                "employment": "hdfc_cards#4",
+                "relationship": "hdfc_cards#5"
+              }
+            },
+            "HDFC|HDFC Regalia": {
+              "min_income": 1200000.0,
+              "min_age": 21,
+              "min_cibil": 750,
+              "allowed_employment": [
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": null,
+              "sources": {
+                "income": "hdfc_cards#6",
+                "age": "hdfc_cards#7",
+                "cibil": "hdfc_cards#7",
+                "employment": "hdfc_cards#7",
+                "relationship": "hdfc_cards#8"
+              }
+            },
+            "HDFC|HDFC Diners Club Black": {
+              "min_income": 2500000.0,
+              "min_age": 21,
+              "min_cibil": 800,
+              "allowed_employment": [
+                "business owner",
+                "salaried"
+              ],
+              "relationship_required": true,
+              "sources": {
+                "income": "hdfc_cards#9",
+                "age": "hdfc_cards#10",
+                "cibil": "hdfc_cards#10",
+                "employment": "hdfc_cards#10",
+                "relationship": "hdfc_cards#11"
+              }
+            },
+            "SBI|SBI SimplyCLICK": {
+              "min_income": 600000.0,
+              "min_age": 21,
+              "min_cibil": 750,
+              "allowed_employment": [
+                "salaried"
+              ],
+              "relationship_required": null,
+              "sources": {
+                "income": "sbi_cards#0",
+                "age": "sbi_cards#1",
+                "cibil": "sbi_cards#2",
+                "employment": "sbi_cards#3"
+              }
+            },
+            "SBI|SBI SimplySAVE": {
+              "min_income": 300000.0,
+              "min_age": 21,
+              "min_cibil": 700,
+              "allowed_employment": [
+                "business owner",
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": null,
+              "sources": {
+                "income": "sbi_cards#4",
+                "age": "sbi_cards#5",
+                "cibil": "sbi_cards#5",
+                "employment": "sbi_cards#6",
+                "relationship": "sbi_cards#6"
+              }
+            },
+            "SBI|SBI Prime": {
+              "min_income": 1500000.0,
+              "min_age": 21,
+              "min_cibil": 750,
+              "allowed_employment": [
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": null,
+              "sources": {
+                "income": "sbi_cards#7",
+                "age": "sbi_cards#8",
+                "cibil": "sbi_cards#8",
+                "employment": "sbi_cards#8",
+                "relationship": "sbi_cards#9"
+              }
+            },
+            "SBI|SBI Elite": {
+              "min_income": 2000000.0,
+              "min_age": 21,
+              "min_cibil": 780,
+              "allowed_employment": [
+                "business owner",
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": true,
+              "sources": {
+                "income": "sbi_cards#10",
+                "age": "sbi_cards#11",
+                "cibil": "sbi_cards#11",
+                "employment": "sbi_cards#11",
+                "relationship": "sbi_cards#12"
+              }
+            }
+          }
+        },
+        "extraction_ungrounded": {
+          "cards_extracted": 8,
+          "cards_expected": 8,
+          "field_accuracy": 0.25,
+          "per_field_accuracy": {
+            "min_income": 0.0,
+            "min_age": 0.25,
+            "min_cibil": 0.125,
+            "allowed_employment": 0.125,
+            "relationship_required": 0.75
+          },
+          "per_card": {
+            "HDFC MoneyBack+": {
+              "min_income": false,
+              "min_age": false,
+              "min_cibil": false,
+              "allowed_employment": false,
+              "relationship_required": true
+            },
+            "HDFC Millennia": {
+              "min_income": false,
+              "min_age": false,
+              "min_cibil": false,
+              "allowed_employment": false,
+              "relationship_required": true
+            },
+            "HDFC Regalia": {
+              "min_income": false,
+              "min_age": false,
+              "min_cibil": true,
+              "allowed_employment": false,
+              "relationship_required": true
+            },
+            "HDFC Diners Club Black": {
+              "min_income": false,
+              "min_age": false,
+              "min_cibil": false,
+              "allowed_employment": false,
+              "relationship_required": false
+            },
+            "SBI SimplyCLICK": {
+              "min_income": false,
+              "min_age": true,
+              "min_cibil": false,
+              "allowed_employment": false,
+              "relationship_required": true
+            },
+            "SBI SimplySAVE": {
+              "min_income": false,
+              "min_age": true,
+              "min_cibil": false,
+              "allowed_employment": false,
+              "relationship_required": true
+            },
+            "SBI Prime": {
+              "min_income": false,
+              "min_age": false,
+              "min_cibil": false,
+              "allowed_employment": true,
+              "relationship_required": true
+            },
+            "SBI Elite": {
+              "min_income": false,
+              "min_age": false,
+              "min_cibil": false,
+              "allowed_employment": false,
+              "relationship_required": false
+            }
+          },
+          "extracted": {
+            "HDFC|HDFC MoneyBack+": {
+              "min_income": 300000.0,
+              "min_age": 25,
+              "min_cibil": 700,
+              "allowed_employment": [
+                "salaried"
+              ],
+              "relationship_required": false,
+              "sources": {}
+            },
+            "HDFC|HDFC Millennia": {
+              "min_income": 300000.0,
+              "min_age": 25,
+              "min_cibil": 750,
+              "allowed_employment": [
+                "salaried"
+              ],
+              "relationship_required": null,
+              "sources": {}
+            },
+            "HDFC|HDFC Regalia": {
+              "min_income": 300000.0,
+              "min_age": 25,
+              "min_cibil": 750,
+              "allowed_employment": [
+                "salaried"
+              ],
+              "relationship_required": null,
+              "sources": {}
+            },
+            "HDFC|HDFC Diners Club Black": {
+              "min_income": 500000.0,
+              "min_age": 25,
+              "min_cibil": 750,
+              "allowed_employment": [
+                "salaried"
+              ],
+              "relationship_required": null,
+              "sources": {}
+            },
+            "SBI|SBI SimplyCLICK": {
+              "min_income": 250000.0,
+              "min_age": 21,
+              "min_cibil": 650,
+              "allowed_employment": [
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": false,
+              "sources": {}
+            },
+            "SBI|SBI SimplySAVE": {
+              "min_income": 250000.0,
+              "min_age": 21,
+              "min_cibil": 650,
+              "allowed_employment": [
+                "salaried"
+              ],
+              "relationship_required": false,
+              "sources": {}
+            },
+            "SBI|SBI Prime": {
+              "min_income": 300000.0,
+              "min_age": 25,
+              "min_cibil": 700,
+              "allowed_employment": [
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": false,
+              "sources": {}
+            },
+            "SBI|SBI Elite": {
+              "min_income": 300000.0,
+              "min_age": 25,
+              "min_cibil": 700,
+              "allowed_employment": [
+                "salaried",
+                "self-employed"
+              ],
+              "relationship_required": false,
+              "sources": {}
+            }
+          }
+        },
+        "n_profiles": 40
+      }
+    }
+  }
+}

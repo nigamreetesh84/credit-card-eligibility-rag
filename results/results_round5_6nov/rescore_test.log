@@ -1,0 +1,23 @@
+=== A1: grounded vs ungrounded (B1) ===
+  grounded_accuracy: 0.425
+  grounded_accuracy_ci95: [0.285, 0.578]
+  ungrounded_accuracy: 0.0
+  ungrounded_accuracy_ci95: [0.0, 0.088]
+  mcnemar_exact_binomial: True
+  mcnemar_statistic: 0.0
+  mcnemar_pvalue: 1.52587890625e-05
+  accuracy_difference: 0.425
+  relative_error_reduction_note: equals grounded accuracy because ungrounded accuracy is 0; report the accuracy difference and McNemar b/c instead
+  verdict: HYPOTHESIS SUPPORTED
+  grounded_cards_returned_rate: 1.0
+  grounded_card_accuracy_on_returned: 0.89375
+  grounded_name_recoveries: 0
+  ungrounded_cards_returned_rate: 0.71875
+  ungrounded_card_accuracy_on_returned: 0.6521739130434783
+  ungrounded_name_recoveries: 0
+=== Research Question summary ===
+RQ1 (gold-set classification vs the eligibility oracle; RAGAS faithfulness is NOT computed here): profile accuracy = 0.425; per-card precision=0.976 recall=0.554 f1=0.707 accuracy=0.894 (majority-class baseline accuracy=0.769; cards returned=1.000)
+RQ2 (context precision/recall, proxy = all cards of the requested banks): mean_context_precision=1.000 mean_context_recall=1.000
+RQ3 (hallucination reduction via McNemar): p=0.0000; relative error reduction=42.5%; verdict=HYPOTHESIS SUPPORTED
+RQ4 (explanation correctness): label_consistency_rate=0.425; citation_validity_rate=0.991 (cited chunk retrieved for the query and matching the decision's bank/card); decline_citation_governs_rate=0.806 (correct declines only: 0.914; cited chunk states a criterion the applicant actually fails)
+RQ2 (dense retrieval WITHOUT the card filter, over the whole index): dense_precision_at_1=0.525 dense_recall_at_1=0.175 dense_precision_at_2=0.480 dense_recall_at_2=0.320 dense_precision_at_3=0.384 dense_recall_at_3=0.383 dense_precision_at_4=0.338 dense_recall_at_4=0.448

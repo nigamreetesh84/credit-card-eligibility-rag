@@ -1,0 +1,231 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loaded 40 gold profiles (holdout split) from data/gold_test_set.jsonl
+CAVEAT: figures below are an OPTIMISTIC UPPER BOUND computed on a synthetic gold set against curated, representative (not live) documents for exactly two banks (SBI, HDFC); there is no runtime validation gate in the live system -- these are the only faithfulness checks that ever happen.
+
+
+
+
+
+Loading weights:   0%|          | 1/339 [00:04<24:50,  4.41s/it][A
+
+Loading weights:   1%|          | 2/339 [00:08<24:41,  4.39s/it][A
+
+Loading weights:   1%|          | 4/339 [00:09<10:09,  1.82s/it][A
+
+Loading weights:   1%|▏         | 5/339 [00:09<07:51,  1.41s/it][A
+
+Loading weights:   2%|▏         | 6/339 [00:10<06:21,  1.15s/it][A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  2%|▎         | 1/40 [01:03<41:27, 63.78s/it]
+ 12%|█▎        | 5/40 [01:03<05:33,  9.53s/it]
+ 22%|██▎       | 9/40 [01:04<02:13,  4.32s/it]
+ 32%|███▎      | 13/40 [01:04<01:05,  2.43s/it]
+ 42%|████▎     | 17/40 [01:04<00:34,  1.51s/it]
+                                               
+
+                                               
+
+=== A1: grounded vs ungrounded (B1) ===
+  grounded_accuracy: 1.0
+  grounded_accuracy_ci95: [0.912, 1.0]
+  ungrounded_accuracy: 0.125
+  ungrounded_accuracy_ci95: [0.055, 0.261]
+  b_grounded_fixes: 35
+  c_grounded_breaks: 0
+  discordant_pairs: 35
+  mcnemar_exact_binomial: False
+  mcnemar_statistic: 33.02857142857143
+  mcnemar_pvalue: 9.081445518184979e-09
+  accuracy_difference: 0.875
+  relative_error_reduction_vs_ungrounded: 1.0
+  relative_error_reduction_note: 
+  meets_stretch_target: True
+  verdict: HYPOTHESIS SUPPORTED
+  n_profiles: 40
+  decision_mode: extract_compare
+  grounded_cards_returned_rate: 1.0
+  grounded_card_accuracy_on_returned: 1.0
+  grounded_name_recoveries: 0
+  ungrounded_cards_returned_rate: 1.0
+  ungrounded_card_accuracy_on_returned: 0.75625
+  ungrounded_name_recoveries: 0
+
+
+
+
+=== Research Question summary ===
+RQ1 (gold-set classification vs the eligibility oracle; RAGAS faithfulness is NOT computed here): profile accuracy = 1.000; per-card precision=1.000 recall=1.000 f1=1.000 accuracy=1.000 (majority-class baseline accuracy=0.775; cards returned=1.000)
+RQ2 (context precision/recall, proxy = all cards of the requested banks): mean_context_precision=1.000 mean_context_recall=1.000
+RQ3 (hallucination reduction via McNemar): p=0.0000; relative error reduction=100.0%; verdict=HYPOTHESIS SUPPORTED
+RQ4 (explanation correctness): label_consistency_rate=1.000; citation_validity_rate=1.000 (cited chunk retrieved for the query and matching the decision's bank/card); decline_citation_governs_rate=1.000 (correct declines only: 1.000; cited chunk states a criterion the applicant actually fails)
+RQ2 (dense retrieval WITHOUT the card filter, over the whole index): dense_precision_at_1=0.491 dense_recall_at_1=0.164 dense_precision_at_2=0.461 dense_recall_at_2=0.307 dense_precision_at_3=0.381 dense_recall_at_3=0.380 dense_precision_at_4=0.334 dense_recall_at_4=0.442
+  per-card confusion (tp/fp/fn/tn): {'SBI SimplyCLICK': (4, 0, 0, 36), 'SBI SimplySAVE': (18, 0, 0, 22), 'SBI Prime': (2, 0, 0, 38), 'SBI Elite': (0, 0, 0, 40), 'HDFC MoneyBack+': (35, 0, 0, 5), 'HDFC Millennia': (10, 0, 0, 30), 'HDFC Regalia': (3, 0, 0, 37), 'HDFC Diners Club Black': (0, 0, 0, 40)}
+
+=== A7: LLM decides vs LLM extracts + code compares ===
+
+
+
+  2%|▎         | 1/40 [00:45<29:43, 45.72s/it]
+  5%|▌         | 2/40 [01:26<26:57, 42.56s/it]
+  8%|▊         | 3/40 [02:04<25:03, 40.62s/it]
+ 10%|█         | 4/40 [02:45<24:30, 40.83s/it]
+ 12%|█▎        | 5/40 [03:25<23:36, 40.48s/it]
+ 15%|█▌        | 6/40 [04:07<23:10, 40.89s/it]
+ 18%|█▊        | 7/40 [04:45<21:58, 39.94s/it]
+ 20%|██        | 8/40 [05:26<21:34, 40.46s/it]
+ 22%|██▎       | 9/40 [06:11<21:35, 41.78s/it]
+ 25%|██▌       | 10/40 [06:54<21:02, 42.09s/it]
+ 28%|██▊       | 11/40 [07:37<20:33, 42.52s/it]
+ 30%|███       | 12/40 [08:17<19:32, 41.86s/it]
+ 32%|███▎      | 13/40 [08:59<18:48, 41.80s/it]
+ 35%|███▌      | 14/40 [09:39<17:54, 41.32s/it]
+ 38%|███▊      | 15/40 [10:25<17:43, 42.55s/it]
+ 40%|████      | 16/40 [11:08<17:08, 42.84s/it]
+ 42%|████▎     | 17/40 [11:46<15:49, 41.30s/it]
+ 45%|████▌     | 18/40 [12:31<15:33, 42.41s/it]
+ 48%|████▊     | 19/40 [13:09<14:21, 41.05s/it]
+ 50%|█████     | 20/40 [13:47<13:22, 40.14s/it]
+ 52%|█████▎    | 21/40 [14:30<12:59, 41.02s/it]
+ 55%|█████▌    | 22/40 [15:15<12:39, 42.22s/it]
+ 57%|█████▊    | 23/40 [15:50<11:21, 40.07s/it]
+ 60%|██████    | 24/40 [16:31<10:47, 40.47s/it]
+ 62%|██████▎   | 25/40 [17:13<10:11, 40.80s/it]
+ 65%|██████▌   | 26/40 [17:51<09:21, 40.11s/it]
+ 68%|██████▊   | 27/40 [18:29<08:30, 39.28s/it]
+ 70%|███████   | 28/40 [19:10<07:59, 39.97s/it]
+ 72%|███████▎  | 29/40 [19:47<07:07, 38.89s/it]
+ 75%|███████▌  | 30/40 [20:24<06:25, 38.51s/it]
+ 78%|███████▊  | 31/40 [21:03<05:47, 38.66s/it]
+ 80%|████████  | 32/40 [21:45<05:17, 39.67s/it]
+ 82%|████████▎ | 33/40 [22:28<04:43, 40.47s/it]
+ 85%|████████▌ | 34/40 [23:11<04:07, 41.23s/it]
+ 88%|████████▊ | 35/40 [23:47<03:19, 39.84s/it]
+ 90%|█████████ | 36/40 [24:33<02:45, 41.43s/it]
+ 92%|█████████▎| 37/40 [25:12<02:02, 40.97s/it]
+ 95%|█████████▌| 38/40 [25:50<01:19, 39.89s/it]
+ 98%|█████████▊| 39/40 [26:29<00:39, 39.71s/it]
+100%|██████████| 40/40 [27:14<00:00, 41.23s/it]
+                                               
+
+                                               
+
+                                               
+  llm_decides: {'profile_accuracy': 0.375, 'profile_accuracy_ci95': [0.242, 0.53], 'cards_returned_rate': 1.0, 'card_accuracy_on_returned': 0.878125}
+  extract_compare: {'profile_accuracy': 1.0, 'profile_accuracy_ci95': [0.912, 1.0], 'cards_returned_rate': 1.0, 'card_accuracy_on_returned': 1.0}
+  extract_compare_ungrounded: {'profile_accuracy': 0.125, 'profile_accuracy_ci95': [0.055, 0.261], 'cards_returned_rate': 1.0, 'card_accuracy_on_returned': 0.75625}
+  llm_vs_extract_compare_mcnemar: b=25 c=0 p=1.587e-06
+  extract_compare_grounded_vs_ungrounded_mcnemar: b=35 c=0 p=9.081e-09
+  extraction_grounded: field_accuracy=1.000 per_field={'min_income': 1.0, 'min_age': 1.0, 'min_cibil': 1.0, 'allowed_employment': 1.0, 'relationship_required': 1.0}
+  extraction_ungrounded: field_accuracy=0.250 per_field={'min_income': 0.0, 'min_age': 0.25, 'min_cibil': 0.125, 'allowed_employment': 0.125, 'relationship_required': 0.75}
+
+Results saved to /content/drive/MyDrive/Thesis/results_round5_2/holdout/results.json

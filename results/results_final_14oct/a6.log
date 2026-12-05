@@ -1,0 +1,6 @@
+=== A6: normal vs reworded profiles ===
+  (balanced sample: 40 profiles drawn from the full gold set)
+  normal_accuracy: 0.350
+  reworded_accuracy: 0.700
+  normal_n: 20
+  reworded_n: 20

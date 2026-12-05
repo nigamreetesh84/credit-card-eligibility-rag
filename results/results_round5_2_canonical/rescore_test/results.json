@@ -1,0 +1,196 @@
+{
+  "runs": [
+    {
+      "timestamp_utc": "2026-11-06T15:17:40+00:00",
+      "llm": "Qwen/Qwen2.5-7B-Instruct",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "per_card_prompting": true,
+      "decision_mode": "llm",
+      "top_k": 4,
+      "split": "test",
+      "limit": 0,
+      "n_profiles": 40,
+      "gold_set": "data/gold_test_set.jsonl",
+      "arms_run": [
+        "A1",
+        "RQ1",
+        "RQ2",
+        "RQ4"
+      ]
+    }
+  ],
+  "arms": {
+    "A1": {
+      "meta": {
+        "timestamp_utc": "2026-11-06T15:17:40+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "decision_mode": "llm",
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 2621.1
+      },
+      "result": {
+        "grounded_accuracy": 0.4,
+        "grounded_accuracy_ci95": [
+          0.263,
+          0.554
+        ],
+        "ungrounded_accuracy": 0.0,
+        "ungrounded_accuracy_ci95": [
+          0.0,
+          0.088
+        ],
+        "b_grounded_fixes": 16,
+        "c_grounded_breaks": 0,
+        "discordant_pairs": 16,
+        "mcnemar_exact_binomial": true,
+        "mcnemar_statistic": 0.0,
+        "mcnemar_pvalue": 3.0517578125e-05,
+        "accuracy_difference": 0.4,
+        "relative_error_reduction_vs_ungrounded": 0.4,
+        "relative_error_reduction_note": "equals grounded accuracy because ungrounded accuracy is 0; report the accuracy difference and McNemar b/c instead",
+        "meets_stretch_target": false,
+        "verdict": "HYPOTHESIS SUPPORTED",
+        "n_profiles": 40,
+        "decision_mode": "llm",
+        "grounded_cards_returned_rate": 1.0,
+        "grounded_card_accuracy_on_returned": 0.890625,
+        "grounded_name_recoveries": 0,
+        "ungrounded_cards_returned_rate": 0.71875,
+        "ungrounded_card_accuracy_on_returned": 0.6521739130434783,
+        "ungrounded_name_recoveries": 0
+      }
+    },
+    "RQ1": {
+      "meta": {
+        "timestamp_utc": "2026-11-06T15:17:40+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "decision_mode": "llm",
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 2.2
+      },
+      "result": {
+        "precision": 0.9534883720930233,
+        "recall": 0.5540540540540541,
+        "f1": 0.7008547008547009,
+        "accuracy": 0.890625,
+        "cards_returned_rate": 1.0,
+        "positive_rate_gold": 0.23125,
+        "positive_rate_predicted": 0.134375,
+        "majority_class_accuracy": 0.76875,
+        "per_card": {
+          "SBI SimplyCLICK": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": 36
+          },
+          "SBI SimplySAVE": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 1,
+            "tn": 25
+          },
+          "SBI Prime": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2,
+            "tn": 37
+          },
+          "SBI Elite": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 39
+          },
+          "HDFC MoneyBack+": {
+            "tp": 23,
+            "fp": 1,
+            "fn": 15,
+            "tn": 1
+          },
+          "HDFC Millennia": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 6,
+            "tn": 31
+          },
+          "HDFC Regalia": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "tn": 36
+          },
+          "HDFC Diners Club Black": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 39
+          }
+        }
+      }
+    },
+    "RQ2": {
+      "meta": {
+        "timestamp_utc": "2026-11-06T15:17:40+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "decision_mode": "llm",
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 5.7
+      },
+      "result": {
+        "mean_context_precision": 1.0,
+        "mean_context_recall": 1.0,
+        "note_proxy": "saturated by construction: retrieve_for_profile filters chunks by card metadata",
+        "dense_precision_at_1": 0.525,
+        "dense_recall_at_1": 0.175,
+        "dense_precision_at_2": 0.4796875,
+        "dense_recall_at_2": 0.31979166666666664,
+        "dense_precision_at_3": 0.384375,
+        "dense_recall_at_3": 0.3833333333333333,
+        "dense_precision_at_4": 0.33828125,
+        "dense_recall_at_4": 0.4481770833333333
+      }
+    },
+    "RQ4": {
+      "meta": {
+        "timestamp_utc": "2026-11-06T15:17:40+00:00",
+        "llm": "Qwen/Qwen2.5-7B-Instruct",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "per_card_prompting": true,
+        "decision_mode": "llm",
+        "top_k": 4,
+        "split": "test",
+        "limit": 0,
+        "n_profiles": 40,
+        "gold_set": "data/gold_test_set.jsonl",
+        "seconds": 3.1
+      },
+      "result": {
+        "label_consistency_rate": 0.4,
+        "citation_validity_rate": 0.9875,
+        "decline_citation_governs_rate": 0.8122743682310469,
+        "correct_decline_citation_governs_rate": 0.9221311475409836,
+        "n_declines": 277,
+        "n_correct_declines": 244
+      }
+    }
+  }
+}

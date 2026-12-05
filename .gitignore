@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+mydev/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.zip
+
+# generated index (rebuild with: python -m src.pipeline)
+artifacts/
+artifacts_hard/
+
+# runtime data created on first start of the portal
+data/portal/
+config/portal_users.json
+
+# federated learning: generated data and new runs (published runs are kept)
+results_fl/data/
+results_fl/run*/
+results_fl/quick/
+
+# distributed FL: generated node data, models, certificates, Flower state
+deploy/nodes/
+deploy/models/
+deploy/certs/*.crt
+deploy/certs/*.key
+deploy/flwr_home/apps/
+deploy/flwr_home/*.db
+deploy/flwr_home/source
